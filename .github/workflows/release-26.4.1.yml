@@ -1,0 +1,61 @@
+name: Publish Revive 26.4.1 support
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/release-26.4.1.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: revive-26.4.1-release
+  cancel-in-progress: false
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Download and verify the tested binaries
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="https://raw.githubusercontent.com/${GITHUB_REPOSITORY}/${GITHUB_SHA}"
+          for artifact in revive-26.4.1-1.2.1.jar CHANGELOG-1.2.1.md SHA256SUMS-1.2.1.txt SHA256SUMS-launcher-1.0.1.txt; do
+            curl --fail --location --retry 3 --output "${artifact}" "${base}/${artifact}"
+          done
+          # Reassemble the verified portable executable without any text conversion.
+          : > ReviveLauncher.exe
+          for part in {00..12}; do
+            curl --fail --location --retry 3 --output part.bin "${base}/launcher-parts/1.0.1/part-${part}"
+            cat part.bin >> ReviveLauncher.exe
+          done
+          sha256sum --check SHA256SUMS-1.2.1.txt
+          sha256sum --check SHA256SUMS-launcher-1.0.1.txt
+      - name: Publish the 26.4.1 client
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if gh release view client-v1.2.1 --repo "${GITHUB_REPOSITORY}" --json isDraft --jq .isDraft > state.txt 2>/dev/null; then
+            test "$(cat state.txt)" = 'true'
+          else
+            gh release create client-v1.2.1 --repo "${GITHUB_REPOSITORY}" --target "${GITHUB_SHA}" \
+              --title 'Revive Client 1.2.1 — Minecraft 26.4.1' --notes-file CHANGELOG-1.2.1.md --draft --latest=false
+          fi
+          gh release upload client-v1.2.1 --repo "${GITHUB_REPOSITORY}" revive-26.4.1-1.2.1.jar SHA256SUMS-1.2.1.txt --clobber
+          gh release edit client-v1.2.1 --repo "${GITHUB_REPOSITORY}" --draft=false --latest=false
+      - name: Publish the launcher update
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if gh release view launcher-v1.0.1 --repo "${GITHUB_REPOSITORY}" --json isDraft --jq .isDraft > state.txt 2>/dev/null; then
+            test "$(cat state.txt)" = 'true'
+          else
+            gh release create launcher-v1.0.1 --repo "${GITHUB_REPOSITORY}" --target "${GITHUB_SHA}" \
+              --title 'Revive Launcher 1.0.1' --notes-file CHANGELOG-1.2.1.md --draft --latest=false
+          fi
+          gh release upload launcher-v1.0.1 --repo "${GITHUB_REPOSITORY}" ReviveLauncher.exe SHA256SUMS-launcher-1.0.1.txt --clobber
+          gh release edit launcher-v1.0.1 --repo "${GITHUB_REPOSITORY}" --draft=false --latest=true
+

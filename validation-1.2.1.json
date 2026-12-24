@@ -1,0 +1,85 @@
+{
+  "release": "1.2.1",
+  "jar": {
+    "file": "revive-26.4.1-1.2.1.jar",
+    "sha256": "5c9d049e823da0c65b1c1630fc5305722fe8d6e1d451949f92f2f76d8dac6cc6",
+    "git_blob_sha": "35d9bb5514970d4ea99f2a55ea0727245730a990",
+    "size": 1268908
+  },
+  "launcher": {
+    "file": "ReviveLauncher.exe",
+    "sha256": "ce8e7491bd812cbebbdbdc82fe17aa35e1e6fbbe48d6c933a5c1d8da904b56b2",
+    "size": 39873940,
+    "parts": [
+      {
+        "file": "part-00",
+        "size": 3145728,
+        "git_blob_sha": "44b1dac148c2cf8484815becf864cf2929e233dc"
+      },
+      {
+        "file": "part-01",
+        "size": 3145728,
+        "git_blob_sha": "2286c0560ba10811120eb9bcda2af12f73e0018a"
+      },
+      {
+        "file": "part-02",
+        "size": 3145728,
+        "git_blob_sha": "32d8efec72553902b37d7c9dc67e56a8e5bceeea"
+      },
+      {
+        "file": "part-03",
+        "size": 3145728,
+        "git_blob_sha": "57d788fed1ffc0dc8774a2ea64db376e30df7d06"
+      },
+      {
+        "file": "part-04",
+        "size": 3145728,
+        "git_blob_sha": "4a8cb251a0bc0426d35abb2dd5c0d6fd959aa120"
+      },
+      {
+        "file": "part-05",
+        "size": 3145728,
+        "git_blob_sha": "f35a5a46b19e3d61d61403983dcf676b7b6036c8"
+      },
+      {
+        "file": "part-06",
+        "size": 3145728,
+        "git_blob_sha": "d777486996e93f2d1355d7ddf3964c4eaea06e7b"
+      },
+      {
+        "file": "part-07",
+        "size": 3145728,
+        "git_blob_sha": "2f3165980e207d79178b3be76bfff1d5fefc0d01"
+      },
+      {
+        "file": "part-08",
+        "size": 3145728,
+        "git_blob_sha": "943b0dc182b9688ff0f90a905ce3f8b262719a8e"
+      },
+      {
+        "file": "part-09",
+        "size": 3145728,
+        "git_blob_sha": "bbf8a015acde566d34b4db4e0524ce31e95b1dc0"
+      },
+      {
+        "file": "part-10",
+        "size": 3145728,
+        "git_blob_sha": "cf60d81621228ba0dc75b8558b41cee1a2254a11"
+      },
+      {
+        "file": "part-11",
+        "size": 3145728,
+        "git_blob_sha": "7d143fe2ab8c0d5f12a37a1f384ecf3438163327"
+      },
+      {
+        "file": "part-12",
+        "size": 2125204,
+        "git_blob_sha": "8eceb8434c8b9ec767fa8a2dc837e19004859f9c"
+      }
+    ]
+  },
+  "native_world_entry": "PASS: title, create-world screen, new world entry, mod menu, save/disconnect, existing world re-entry",
+  "launcher_startup": "passed",
+  "compatibility_checks": 4
+}
+
